@@ -15,7 +15,7 @@ import java.util.Set;
 import java.util.UUID;
 
 @Service
-@Profile({"dev", "test"})
+@Profile({"dev", "test", "prod"})
 public class LocalStorageService implements StorageService {
 
     private static final Set<String> ALLOWED_EXTENSIONS = Set.of("jpg", "jpeg", "png", "webp");
