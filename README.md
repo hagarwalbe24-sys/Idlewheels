@@ -23,6 +23,30 @@ IdleWheels is a Spring Boot vehicle listing application. Owners list their cars 
 - Messaging between renters and owners, with unread badges
 - Photo uploads for listings (JPEG, PNG, or WEBP, up to 5 MB)
 
+## Screenshots
+
+Taken from the deployed app on AWS EC2.
+
+**Search:** renters browse available cars and bikes with price per day and city.
+
+![Search page with available vehicles](docs/screenshots/search.png)
+
+**My vehicles:** owners keep their cars and bikes in a garage they can edit.
+
+![Owner's saved vehicles](docs/screenshots/my-vehicles.png)
+
+**My listings:** owners manage their listings and can deactivate or edit them.
+
+![Owner's listings with Edit and Deactivate actions](docs/screenshots/my-listings.png)
+
+**Listing details:** renters see the full listing and message the owner. The owner's phone number is never shown.
+
+![Listing details page with the message form](docs/screenshots/listing-details.png)
+
+**Messaging:** renters and owners talk in a per-listing conversation.
+
+![Conversation between a renter and an owner](docs/screenshots/conversation.png)
+
 ## Prerequisites
 
 - JDK 17 or newer
