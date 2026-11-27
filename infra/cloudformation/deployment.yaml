@@ -1,0 +1,10 @@
+template-file-path: infra/cloudformation/idlewheels-ec2.yaml
+parameters:
+  InstanceType: t3.small
+  KeyName: vockey
+  RootVolumeSize: '20'
+  SshCidr: 0.0.0.0/0
+  RepoUrl: https://github.com/hagarwalbe24-sys/Idlewheels.git
+  RepoBranch: main
+tags:
+  Project: IdleWheels

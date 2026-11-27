@@ -198,6 +198,17 @@ Open `http://<EC2-PUBLIC-IP>`, using the **Public IPv4 address** from the instan
 
 The public IP changes when the lab restarts unless an Elastic IP is attached to the instance.
 
+### Alternative: deploy with CloudFormation
+
+[`infra/cloudformation/idlewheels-ec2.yaml`](infra/cloudformation/idlewheels-ec2.yaml) creates the same setup in one step: the `idlewheels-web-sg` security group (HTTP 80, SSH 22) and the `idlewheels` instance (Ubuntu 24.04, `t3.small`, 20 GiB gp3) with the first-boot script from `deploy/ec2-user-data.sh` as user data. It creates no IAM roles. The latest Ubuntu 24.04 AMI is looked up automatically; if your account can't read that public SSM parameter, set `AmiId` to an Ubuntu 24.04 AMI ID for your region.
+
+Either way, open **CloudFormation** > **Create stack** > **With new resources (standard)**, then:
+
+- **Upload a template file**: choose `infra/cloudformation/idlewheels-ec2.yaml`, name the stack `idlewheels`, keep the default parameters, and create it.
+- **Sync from Git**: connect your GitHub account, pick this repository and branch, and use [`infra/cloudformation/deployment.yaml`](infra/cloudformation/deployment.yaml) as the deployment file. Git sync needs a CodeConnections connection and an IAM role for CloudFormation, which some lab accounts don't allow. If it's blocked, use the upload option.
+
+When the stack shows `CREATE_COMPLETE`, the **Outputs** tab shows `WebsiteURL`. The instance still needs several minutes to build the app; setup is done when `/var/log/idlewheels-setup.log` ends with `IDLEWHEELS SETUP DONE`. Deleting the stack removes the instance and its security group.
+
 ## Security notes
 
 - Each login starts a new session, and session cookies are HttpOnly and SameSite.
